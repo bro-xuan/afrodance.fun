@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T17:10:08.911Z",
-  "btcPrice": 58988,
+  "generatedAt": "2026-11-30T19:46:34.165Z",
+  "btcPrice": 58102,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -9,9 +9,9 @@
       "phase": "Bottom",
       "score": 7,
       "change30d": -33,
-      "rawValue": 0.2638,
-      "asOfDate": "2026-11-22",
-      "fetchedAt": "2026-11-29T15:54:01.506Z",
+      "rawValue": 0.2643,
+      "asOfDate": "2026-11-23",
+      "fetchedAt": "2026-11-30T19:46:33.758Z",
       "available": true,
       "side": "both"
     },
@@ -124,11 +124,11 @@
       "name": "Hash Ribbons",
       "blurb": "30-day vs 60-day hashrate momentum. Dips below 1 mark miner-capitulation bottoms; says nothing about tops.",
       "phase": "Bottom",
-      "score": 12,
-      "change30d": -69,
-      "rawValue": 0.9869,
-      "asOfDate": "2026-11-28",
-      "fetchedAt": "2026-11-29T15:54:00.829Z",
+      "score": 8,
+      "change30d": -78,
+      "rawValue": 0.9824,
+      "asOfDate": "2026-11-29",
+      "fetchedAt": "2026-11-30T19:46:32.987Z",
       "available": true,
       "side": "bottom"
     },
@@ -163,11 +163,11 @@
       "name": "Mayer Multiple",
       "blurb": "Price vs its 200-day average. Readings near 0.5 marked deep bottoms; above ~2.4 marked overheated tops.",
       "phase": "Bottom",
-      "score": 17,
-      "change30d": -29,
-      "rawValue": 0.8244,
+      "score": 16,
+      "change30d": -30,
+      "rawValue": 0.812,
       "asOfDate": "2026-11-30",
-      "fetchedAt": "2026-11-30T17:10:08.906Z",
+      "fetchedAt": "2026-11-30T19:46:34.160Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 0,
       "change30d": -18,
-      "rawValue": 0.8629,
+      "rawValue": 0.8499,
       "asOfDate": "2026-11-30",
-      "fetchedAt": "2026-11-30T17:10:08.908Z",
+      "fetchedAt": "2026-11-30T19:46:34.162Z",
       "available": true,
       "side": "both"
     },
@@ -191,9 +191,9 @@
       "phase": "Bearish",
       "score": 27,
       "change30d": 0,
-      "rawValue": 1.1937,
+      "rawValue": 1.1935,
       "asOfDate": "2026-11-30",
-      "fetchedAt": "2026-11-30T17:10:08.910Z",
+      "fetchedAt": "2026-11-30T19:46:34.164Z",
       "available": true,
       "side": "bottom"
     },
@@ -206,7 +206,7 @@
       "change30d": 3,
       "rawValue": 0.5128,
       "asOfDate": "2026-11-30",
-      "fetchedAt": "2026-11-30T17:10:08.911Z",
+      "fetchedAt": "2026-11-30T19:46:34.164Z",
       "available": true,
       "side": "top"
     }
