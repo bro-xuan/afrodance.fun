@@ -1,7 +1,8 @@
-import type { App, ArtPiece, Essay, FeaturedApp, IndexEntry, Newsletter } from "@/types";
+import type { ArtPiece, Essay, Project } from "@/types";
 
-// The home page leads with three kinds of project, in this order: the apps, the newsletter and
-// the art. Everything else is one row in the "Also made" index at the bottom.
+// The home page is a short letter and an index. The index has four groups, in this order: the
+// apps, the newsletter, the art, and everything else ("Also made"). Each project is one row with
+// its animated pixel scene (src/components/visuals, by the name in `visual`).
 
 export const siteConfig = {
   name: "afrodance.fun",
@@ -18,16 +19,40 @@ export const siteConfig = {
   tags: ["AI", "Crypto", "SaaS", "EN / 中文 / DE"],
 };
 
+// ── 1. The apps ───────────────────────────────────────────────────────────────────────────────
+// Mora leads. It has been on the App Store since 2026-11-26.
+export const apps: Project[] = [
+  {
+    title: "Mora",
+    url: "https://apps.apple.com/app/mora-couples-relationship/id6834345603",
+    line: "Everything for the two of you. On the App Store.",
+    kind: "For couples",
+    visual: "mora",
+  },
+  {
+    title: "Predictooor",
+    url: "https://www.predictooor.xyz",
+    line: "A Polymarket whale tracker: track smart money before the market moves.",
+    kind: "For Polymarket traders",
+    visual: "whale-tracker",
+  },
+  {
+    title: "ReferReady",
+    url: "https://referready.com",
+    line: "Job referrals from people at your dream company.",
+    kind: "For job seekers",
+    visual: "reference-call",
+  },
+];
+
 // ── 2. The newsletter ─────────────────────────────────────────────────────────────────────────
-// The sign-up is on whatpeoplemade.com itself, so "Subscribe" goes there (see 0.5.12.0).
-export const newsletter: Newsletter = {
+// The sign-up is on whatpeoplemade.com itself, so the row goes there (see 0.5.12.0).
+export const newsletter: Project & { archiveUrl: string } = {
   title: "What People Made",
   url: "https://www.whatpeoplemade.com",
-  tagline: "The awesomest things people made with AI",
-  description:
-    "Every pick comes from a first-hand post on X. An AI editor reads the day's posts, a second model checks the pictures, and every pick lists the tools behind it.",
-  pitch:
-    "Once a week the best of it goes out as one email: the biggest AI stories and what they change, the best things people built, and the new tools worth trying.",
+  line: "A daily gallery of real AI use cases, and a weekly AI newsletter.",
+  kind: "Subscribe",
+  visual: "use-case-gallery",
   archiveUrl: "https://buttondown.com/afrodance/archive/",
 };
 
@@ -47,10 +72,19 @@ export const essays: Essay[] = [
 ];
 
 // ── 3. The art ────────────────────────────────────────────────────────────────────────────────
-// The three cities hang together as a series; the museum hangs on its own below them.
+// The three cities drawn in code are one project, with its own page: /animation.
+export const drawnInCode: Project & { note: string } = {
+  title: "Drawn in code",
+  url: "/animation",
+  line: "Amsterdam, London and Berlin, drawn in code line by line.",
+  kind: "Three animations",
+  visual: "drawn-in-code",
+  note: "A series, 2026. Nothing in them is an image: the page works out every line as it loads.",
+};
+
 // Amsterdam and London's pictures are their share images; Berlin's is the same kind of still
-// (the finished city, 1200×630), made for this page only: Berlin has no share image.
-export const drawnInCode: ArtPiece[] = [
+// (the finished city, 1200×630), made for this site only: Berlin has no share image.
+export const films: ArtPiece[] = [
   {
     title: "Amsterdam",
     url: "/animation-amsterdam",
@@ -89,74 +123,21 @@ export const drawnInCode: ArtPiece[] = [
   },
 ];
 
-export const museum: ArtPiece = {
+export const museum: Project = {
   title: "World Analog Photography Museum",
   url: "https://analogcams.com",
-  image: {
-    src: "/home/museum.jpg",
-    alt: "The World Analog Photography Museum: its title over a wall of camera photos, from the Nikon F3 and the Hasselblad 500C to the Leica M6.",
-    width: 1200,
-    height: 630,
-  },
-  caption:
-    "A living museum of every analog camera and film ever made: one endless wall of cameras you can drag around, or a grid you can filter by brand.",
-  details: "7,800+ cameras · 165 brands · analogcams.com",
+  line: "A museum of every analog camera ever made.",
+  kind: "7,800+ cameras",
+  visual: "analog-camera",
 };
-
-// ── 1. The apps ───────────────────────────────────────────────────────────────────────────────
-// Mora leads. Its App Store page isn't live yet (1.0 went to review on 2026-11-18): when it is,
-// point `url` at it and drop `status`.
-export const mora: FeaturedApp = {
-  name: "Mora",
-  url: "https://mora-app.fly.dev",
-  icon: {
-    src: "/home/mora-icon.png",
-    alt: "Mora's app icon: a lowercase m made of a purple arch and a peach arch.",
-    width: 256,
-    height: 256,
-  },
-  tagline: "Everything for the two of you.",
-  description:
-    "One place for your relationship: how long you've been together, the days you want to remember, the distance between you, games to play together, and a question a day to keep you talking. You each use it on your own phone, side by side or miles apart.",
-  features: [
-    "A question a day, sealed until you've both answered",
-    "Day 1, Day 100, Day 1,000, with milestones and countdowns",
-    "13 games to play together, one phone each",
-    "A pet that walks on both your phones",
-  ],
-  audience: "For couples",
-  status: "Coming soon to the App Store",
-  facts: ["iPhone", "Free, and Mora Plus covers you both", "For couples 18+"],
-};
-
-export const apps: App[] = [
-  {
-    name: "Predictooor",
-    url: "https://www.predictooor.xyz",
-    audience: "For Polymarket traders",
-    tagline: "Track smart money before the market moves.",
-    description:
-      "Follow Polymarket wallets live, get a Telegram alert when a whale trades, and watch the biggest bets come in.",
-    visual: "whale-tracker",
-  },
-  {
-    name: "ReferReady",
-    url: "https://referready.com",
-    audience: "For job seekers",
-    tagline: "Job referrals from people at your dream company.",
-    description:
-      "Find an employee who will refer you for the role you want. They keep the whole referral bonus.",
-    visual: "reference-call",
-  },
-];
 
 // ── Also made ─────────────────────────────────────────────────────────────────────────────────
-export const alsoMade: IndexEntry[] = [
+export const alsoMade: Project[] = [
   {
     title: "CineGlow",
+    url: "https://apps.apple.com/app/cineglow-relight-your-photos/id6833859824",
     line: "Relights the photos you took, and you still look like you",
-    kind: "iOS app, soon",
-    emoji: "🎞️",
+    kind: "iOS app",
     visual: "photo-relight",
   },
   {
@@ -164,54 +145,48 @@ export const alsoMade: IndexEntry[] = [
     url: "/3d-of-everything",
     line: "Real machines to turn over and take apart in 3D",
     kind: "3D",
-    emoji: "⚙️",
     visual: "machine-teardown",
   },
   {
     title: "Market Intel",
     url: "/marketintel",
     line: "A BTC trading desk on one page",
-    kind: "trading",
-    emoji: "📊",
+    kind: "Trading",
     visual: "market-intel",
   },
   {
     title: "BTC Bottom & Top Indicator",
     url: "/bottom_indicator",
     line: "How close Bitcoin is to a cycle bottom or top",
-    kind: "on-chain",
-    emoji: "📉",
+    kind: "On-chain",
     visual: "btc-cycle",
   },
   {
     title: "Paper Kite",
     url: "https://paperkite.eu",
     line: "An agentic social media agency for local businesses",
-    kind: "agency",
-    emoji: "🪁",
+    kind: "Agency",
+    visual: "paper-kite",
   },
   {
     title: "China Migration",
     url: "/china-migration",
     line: "Thirty years of migration in and out of China, as particle flows",
-    kind: "data viz",
-    emoji: "🌏",
+    kind: "Data viz",
     visual: "migration-flow",
   },
   {
     title: "NL House Buying Tool",
     url: "/NLHousebuying",
     line: "Mortgage, tax and rent-vs-buy for a home in the Netherlands",
-    kind: "calculator",
-    emoji: "🏠",
+    kind: "Calculator",
     visual: "house-build",
   },
   {
     title: "Corporate Translator",
     url: "/corperate_translator",
     line: "Corporate jargon into plain English, with a live BS score",
-    kind: "web toy",
-    emoji: "💼",
+    kind: "Web toy",
     visual: "jargon-decoder",
   },
   {
@@ -219,7 +194,6 @@ export const alsoMade: IndexEntry[] = [
     url: "https://www.earl.homes",
     line: "Classical portraits from a single selfie",
     kind: "AI art",
-    emoji: "🖼️",
     visual: "portrait-frame",
   },
   {
@@ -227,7 +201,9 @@ export const alsoMade: IndexEntry[] = [
     url: "https://www.instaclaw.cloud",
     line: "AI assistants on EU servers in 60 seconds",
     kind: "AI hosting",
-    emoji: "🤖",
     visual: "instaclaw-deploy",
   },
 ];
+
+/** Every project the index lists, in page order. */
+export const projects: Project[] = [...apps, newsletter, drawnInCode, museum, ...alsoMade];

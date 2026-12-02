@@ -3,6 +3,22 @@
 All notable changes to afrodance.fun are documented here.
 Format: `## [MAJOR.MINOR.PATCH.MICRO] - YYYY-MM-DD`
 
+## [0.10.0.0] - 2026-12-02
+
+### Changed
+- **The home page is a short letter and an index.** After the personal sites people were passing round on X (benji.org, rog.ie and the ones in the replies): the pixel portrait and who Stefan is, then every project as one row in a ledger, grouped Apps, Newsletter, Art and Also made, then Say hi. Each row has the project's name, what it is, one line on it, and its animated pixel scene: twice the size for the apps, the newsletter and the art.
+- **The three cities are one art project, Drawn in code, at /animation.** The home page gives them one row; their page shows Amsterdam, London and Berlin, each with its picture, a line on what happens in it, and the way into the film.
+- **Mora and CineGlow link straight to the App Store.** Both are out: Mora since 2026-11-26, CineGlow since 2026-11-30.
+- **The text is set in a true 16-pixel bitmap font.** DotGothic16, redrawn onto an exact pixel grid (its dots fell between pixels, so every stroke was soft) with proportional Latin, a serifed capital I so "AI" doesn't read "Al", and only the characters the site uses: 6 kB, served from the site. `scripts/build-dot-font.py` builds it. The scanlines are off on these two pages, since they greyed a font with one-pixel strokes.
+- **The footer is the critters standing in the grass**, with the Konami hint and the way back up.
+
+### Added
+- **Three new pixel scenes, for the projects that had none**: Mora's pet walks off one phone and onto the other while a heart beats between them; Berlin draws itself under a pencil beside a finished Amsterdam and London; the Paper Kite kite rides the wind.
+
+### Removed
+- **The top bar, the apps carousel, the gallery wall and the hover previews**, and with them the critters that walked and hopped round the old sections, the scroll progress bar and the scroll-in reveals.
+- **The scene animations no longer load on every page.** Their keyframes moved from `globals.css` into `src/components/visuals/visuals.css`, which only pages that show a scene load.
+
 ## [0.9.0.0] - 2026-11-20
 
 ### Changed

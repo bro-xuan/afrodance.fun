@@ -65,7 +65,8 @@ function Rows({ rows, fill }: { rows: Row[]; fill: string }) {
 }
 
 function Pixels({ px, fill }: { px: Px[]; fill: string }) {
-  return px.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={fill} />);
+  // By position in the list: two of a gear's teeth can round to the same pixel.
+  return px.map(([x, y], i) => <rect key={i} x={x} y={y} width={1} height={1} fill={fill} />);
 }
 
 /** A gear: rim, spokes and hub, with its teeth in two frames half a tooth apart (swapped by CSS to turn it). */

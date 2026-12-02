@@ -1,29 +1,26 @@
 import KonamiEasterEgg from "@/components/KonamiEasterEgg";
-import AlsoMade from "@/components/home/AlsoMade";
-import AppsSection from "@/components/home/AppsSection";
-import ArtSection from "@/components/home/ArtSection";
+import Garden from "@/components/home/Garden";
+import Index from "@/components/home/Index";
 import Intro from "@/components/home/Intro";
-import NewsletterSection from "@/components/home/NewsletterSection";
-import SayHi, { Footer } from "@/components/home/SayHi";
-import TopBar from "@/components/home/TopBar";
+import SayHi from "@/components/home/SayHi";
+import { dot } from "@/components/home/fonts";
 import s from "@/components/home/home.module.css";
+import { siteConfig } from "@/data/projects";
 
-// Three kinds of project first, in this order: the apps, the newsletter and the art.
-// Everything else is one row each in "Also made".
+// A short letter and an index: who Stefan is, then everything he has made, one row each with
+// its pixel scene. The three cities are one project in it, Drawn in code.
 export default function Home() {
   return (
-    <div id="top" className={s.home}>
-      <div aria-hidden="true" className="scroll-xp" />
-      <TopBar />
+    <div id="top" className={`${s.page} ${dot.variable}`}>
+      <header className={s.masthead}>
+        <p className={s.wordmark}>{siteConfig.name}</p>
+      </header>
       <main>
         <Intro />
-        <AppsSection />
-        <NewsletterSection />
-        <ArtSection />
-        <AlsoMade />
+        <Index />
         <SayHi />
       </main>
-      <Footer />
+      <Garden home />
       <KonamiEasterEgg />
     </div>
   );

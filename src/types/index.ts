@@ -1,4 +1,4 @@
-/** Registered animated pixel-art scenes (src/components/visuals), each drawn at 96×40. */
+/** The animated pixel-art scenes (src/components/visuals), each drawn at 96×40: one per project. */
 export type ProjectVisual =
   | "btc-cycle"
   | "market-intel"
@@ -11,20 +11,23 @@ export type ProjectVisual =
   | "house-build"
   | "migration-flow"
   | "machine-teardown"
-  | "photo-relight";
+  | "photo-relight"
+  | "use-case-gallery"
+  | "mora"
+  | "drawn-in-code"
+  | "paper-kite";
 
-/** Pillar 1: the daily AI use-case gallery and the weekly email that comes out of it. */
-export interface Newsletter {
+/** One row of the home page's index. */
+export interface Project {
   title: string;
-  /** The site, which has the sign-up. */
-  url: string;
-  /** The line the site opens with. */
-  tagline: string;
-  /** How the picks are made. */
-  description: string;
-  /** What's in the weekly email. */
-  pitch: string;
-  archiveUrl: string;
+  /** Leave it out for a project that isn't public yet: the row then has no link. */
+  url?: string;
+  /** What it is, in one line. */
+  line: string;
+  /** Who it's for, or what kind of thing it is, at the end of the row. */
+  kind: string;
+  /** Its animated pixel scene, beside the row. */
+  visual: ProjectVisual;
 }
 
 export interface Essay {
@@ -42,7 +45,7 @@ export interface Picture {
   height: number;
 }
 
-/** Pillar 2: a work hung on the gallery wall, with its museum label. */
+/** One of the films on /animation, with its museum label. */
 export interface ArtPiece {
   title: string;
   url: string;
@@ -51,45 +54,4 @@ export interface ArtPiece {
   caption: string;
   /** The small print on the label: medium, size, length. */
   details: string;
-}
-
-/** Pillar 3: the app the section leads with. */
-export interface FeaturedApp {
-  name: string;
-  url: string;
-  icon: Picture;
-  /** Who it is for, on its tab in the carousel. */
-  audience: string;
-  tagline: string;
-  description: string;
-  /** What it does, one line each. */
-  features: string[];
-  /** Where it is on its way to people, e.g. waiting for the App Store. */
-  status: string;
-  /** Platform, price and age, one chip each. */
-  facts: string[];
-}
-
-export interface App {
-  name: string;
-  url: string;
-  /** Who it is for, on its tab in the carousel. */
-  audience: string;
-  tagline: string;
-  description: string;
-  visual: ProjectVisual;
-}
-
-/** A row in the "Also made" index: everything that isn't one of the three pillars. */
-export interface IndexEntry {
-  title: string;
-  /** Leave it out for a project that isn't public yet: the row then has no link. */
-  url?: string;
-  /** What it is, in a few words. */
-  line: string;
-  /** The kind of thing, shown at the end of the row. */
-  kind: string;
-  emoji: string;
-  /** Its animated scene, shown beside the list while the row is hovered. */
-  visual?: ProjectVisual;
 }

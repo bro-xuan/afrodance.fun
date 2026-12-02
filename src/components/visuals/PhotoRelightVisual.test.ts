@@ -66,7 +66,7 @@ describe("PhotoRelightVisual", () => {
   });
 
   it("keeps the line's keyframes in step with the strips' delays", () => {
-    const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
+    const css = readFileSync(new URL("./visuals.css", import.meta.url), "utf8");
     const keyframes = (name: string) => css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n\\}`))![1];
     const stops = (name: string) => [...keyframes(name).matchAll(/^\s*([\d.]+)%/gm)].map(([, p]) => Number(p));
     const loopMs = 1000 * Number(css.match(/\.rlv-line \{[^}]*?animation: rlv-line ([\d.]+)s/)![1]);
