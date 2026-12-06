@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T14:32:56.647Z",
-  "btcPrice": 46324,
+  "generatedAt": "2026-12-06T15:59:42.628Z",
+  "btcPrice": 46414,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -8,10 +8,10 @@
       "blurb": "Market cap vs realized cap in standard deviations. Deep lows marked historic bottoms; extremes above ~7 marked every major top.",
       "phase": "Bottom",
       "score": 5,
-      "change30d": -32,
-      "rawValue": 0.2073,
-      "asOfDate": "2026-11-28",
-      "fetchedAt": "2026-12-05T15:58:05.887Z",
+      "change30d": -31,
+      "rawValue": 0.2194,
+      "asOfDate": "2026-11-29",
+      "fetchedAt": "2026-12-06T15:59:42.222Z",
       "available": true,
       "side": "both"
     },
@@ -126,9 +126,9 @@
       "phase": "Bottom",
       "score": 2,
       "change30d": -88,
-      "rawValue": 0.9698,
-      "asOfDate": "2026-12-04",
-      "fetchedAt": "2026-12-05T15:58:05.203Z",
+      "rawValue": 0.9704,
+      "asOfDate": "2026-12-05",
+      "fetchedAt": "2026-12-06T15:59:41.469Z",
       "available": true,
       "side": "bottom"
     },
@@ -165,9 +165,9 @@
       "phase": "Bottom",
       "score": 3,
       "change30d": -41,
-      "rawValue": 0.6546,
+      "rawValue": 0.6559,
       "asOfDate": "2026-12-06",
-      "fetchedAt": "2026-12-06T14:32:56.642Z",
+      "fetchedAt": "2026-12-06T15:59:42.624Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 0,
       "change30d": -17,
-      "rawValue": 0.6764,
+      "rawValue": 0.6778,
       "asOfDate": "2026-12-06",
-      "fetchedAt": "2026-12-06T14:32:56.643Z",
+      "fetchedAt": "2026-12-06T15:59:42.625Z",
       "available": true,
       "side": "both"
     },
@@ -193,7 +193,7 @@
       "change30d": -3,
       "rawValue": 1.1775,
       "asOfDate": "2026-12-06",
-      "fetchedAt": "2026-12-06T14:32:56.646Z",
+      "fetchedAt": "2026-12-06T15:59:42.627Z",
       "available": true,
       "side": "bottom"
     },
@@ -206,7 +206,7 @@
       "change30d": 2,
       "rawValue": 0.5127,
       "asOfDate": "2026-12-06",
-      "fetchedAt": "2026-12-06T14:32:56.647Z",
+      "fetchedAt": "2026-12-06T15:59:42.628Z",
       "available": true,
       "side": "top"
     }
