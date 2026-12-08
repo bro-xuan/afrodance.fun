@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T16:55:37.317Z",
-  "btcPrice": 46373,
+  "generatedAt": "2026-12-08T19:08:55.714Z",
+  "btcPrice": 47623,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -8,10 +8,10 @@
       "blurb": "Market cap vs realized cap in standard deviations. Deep lows marked historic bottoms; extremes above ~7 marked every major top.",
       "phase": "Bottom",
       "score": 5,
-      "change30d": -31,
-      "rawValue": 0.2192,
-      "asOfDate": "2026-11-30",
-      "fetchedAt": "2026-12-07T20:17:40.777Z",
+      "change30d": -32,
+      "rawValue": 0.2203,
+      "asOfDate": "2026-12-01",
+      "fetchedAt": "2026-12-08T19:08:55.305Z",
       "available": true,
       "side": "both"
     },
@@ -126,9 +126,9 @@
       "phase": "Bottom",
       "score": 2,
       "change30d": -86,
-      "rawValue": 0.9703,
-      "asOfDate": "2026-12-06",
-      "fetchedAt": "2026-12-07T20:17:40.123Z",
+      "rawValue": 0.9699,
+      "asOfDate": "2026-12-07",
+      "fetchedAt": "2026-12-08T19:08:54.653Z",
       "available": true,
       "side": "bottom"
     },
@@ -163,11 +163,11 @@
       "name": "Mayer Multiple",
       "blurb": "Price vs its 200-day average. Readings near 0.5 marked deep bottoms; above ~2.4 marked overheated tops.",
       "phase": "Bottom",
-      "score": 3,
-      "change30d": -39,
-      "rawValue": 0.6581,
+      "score": 5,
+      "change30d": -37,
+      "rawValue": 0.6758,
       "asOfDate": "2026-12-08",
-      "fetchedAt": "2026-12-08T16:55:37.313Z",
+      "fetchedAt": "2026-12-08T19:08:55.708Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 0,
       "change30d": -16,
-      "rawValue": 0.6768,
+      "rawValue": 0.6951,
       "asOfDate": "2026-12-08",
-      "fetchedAt": "2026-12-08T16:55:37.314Z",
+      "fetchedAt": "2026-12-08T19:08:55.710Z",
       "available": true,
       "side": "both"
     },
@@ -191,9 +191,9 @@
       "phase": "Bearish",
       "score": 25,
       "change30d": -4,
-      "rawValue": 1.1709,
+      "rawValue": 1.1712,
       "asOfDate": "2026-12-08",
-      "fetchedAt": "2026-12-08T16:55:37.316Z",
+      "fetchedAt": "2026-12-08T19:08:55.713Z",
       "available": true,
       "side": "bottom"
     },
@@ -204,9 +204,9 @@
       "phase": "Bearish",
       "score": 33,
       "change30d": 1,
-      "rawValue": 0.5118,
+      "rawValue": 0.5119,
       "asOfDate": "2026-12-08",
-      "fetchedAt": "2026-12-08T16:55:37.317Z",
+      "fetchedAt": "2026-12-08T19:08:55.714Z",
       "available": true,
       "side": "top"
     }
