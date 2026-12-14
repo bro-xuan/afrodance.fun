@@ -71,6 +71,28 @@ export function touchProb(spot: number, barrier: number, volPct: number, days: n
   return Math.min(1, 2 * (1 - normCdf(Math.abs(Math.log(barrier / spot)) / sd)));
 }
 
+/**
+ * Implied vol for a horizon of `days`, from the Deribit expiries around it: linear in
+ * total variance (σ²·T) between the two bracketing expiries, flat beyond the ends.
+ * Expiries under 12h out are skipped (their IV is noisy). Falls back to DVOL.
+ */
+export function horizonIv(v: VolData | null, days: number, now = Date.now()): { iv: number; src: string } | null {
+  const xs = (v?.expiries ?? [])
+    .map((e) => ({ e, T: (e.t - now) / DAY, iv: e.atmIv }))
+    .filter((x): x is { e: ExpiryVol; T: number; iv: number } => x.iv !== null && x.T >= 0.5)
+    .sort((a, b) => a.T - b.T);
+  if (!xs.length) return v?.dvol ? { iv: v.dvol, src: "DVOL" } : null;
+  const hi = xs.findIndex((x) => x.T >= days);
+  if (hi === 0) return { iv: xs[0].iv, src: xs[0].e.code };
+  if (hi === -1) return { iv: xs.at(-1)!.iv, src: xs.at(-1)!.e.code };
+  const a = xs[hi - 1];
+  const b = xs[hi];
+  const wa = (a.iv / 100) ** 2 * a.T;
+  const wb = (b.iv / 100) ** 2 * b.T;
+  const w = wa + ((wb - wa) * (days - a.T)) / (b.T - a.T);
+  return { iv: Math.sqrt(Math.max(0, w) / days) * 100, src: `${a.e.code}/${b.e.code}` };
+}
+
 /** Expiry closest to `targetDays`, among those with a usable value for `pick`. */
 export function nearestExpiry(v: VolData | null, targetDays: number, pick: (e: ExpiryVol) => number | null): ExpiryVol | null {
   const xs = (v?.expiries ?? []).filter((e) => pick(e) !== null);
@@ -99,7 +121,6 @@ export function keyLevels(
   now = Date.now(),
 ): Level[] {
   const { daily, hourly } = px;
-  const dvol = vol?.dvol ?? null;
   const out: Level[] = [];
   const today = utcDay(now);
   const prev = daily.filter((c) => c.t < today).at(-1);
@@ -161,10 +182,11 @@ export function keyLevels(
   if (g?.callWall) out.push({ key: "cwall", label: "Call wall", price: g.callWall, kind: "options", note: "Strike with the most call gamma. Dealer hedging sells into it: resistance" });
   if (g?.putWall) out.push({ key: "pwall", label: "Put wall", price: g.putWall, kind: "options", note: "Strike with the most put gamma. Dealer hedging buys into it: support" });
 
-  if (spot && dvol) {
-    const m = sigmaMove(spot, dvol, 1);
-    out.push({ key: "s1u", label: "+1σ today", price: spot + m, kind: "vol", note: `1-day expected move from DVOL ${dvol.toFixed(0)}` });
-    out.push({ key: "s1d", label: "−1σ today", price: spot - m, kind: "vol", note: `About 68% of days close inside ±1σ` });
+  const iv1 = horizonIv(vol, 1, now);
+  if (spot && iv1) {
+    const m = sigmaMove(spot, iv1.iv, 1);
+    out.push({ key: "s1u", label: "+1σ, 24h", price: spot + m, kind: "vol", note: `24h expected move from ${iv1.iv.toFixed(0)}% implied vol (${iv1.src})` });
+    out.push({ key: "s1d", label: "−1σ, 24h", price: spot - m, kind: "vol", note: `About 2 in 3 odds BTC closes the next 24h inside ±1σ` });
   }
   // Keep the list to levels a trade could plausibly reach.
   const ref = spot ?? hourly.at(-1)?.c;

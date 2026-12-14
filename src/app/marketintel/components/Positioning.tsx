@@ -1,7 +1,7 @@
 "use client";
 
 import { C, fixed, pct, price, usd } from "../lib/format";
-import { leverageContext, ordinal } from "../lib/quant";
+import { leverageContext } from "../lib/quant";
 import { OI_VENUES, oiChange } from "../lib/signals";
 import type { DerivativesData, RatioPoint } from "../lib/types";
 import { LineChart } from "./charts";
@@ -56,9 +56,14 @@ export function Positioning({ d }: { d: DerivativesData | null }) {
             sub={day ? `${day.btc >= 0 ? "+" : "−"}${Math.abs(day.btc).toLocaleString("en-US", { maximumFractionDigits: 0 })} BTC on Binance, Bybit, OKX` : undefined}
           />
           <Stat
-            label="OI vs last 30 days"
-            value={ctx.oiPct === null ? "n/a" : `${ordinal(ctx.oiPct)} pct.`}
-            sub={ctx.oiPct === null ? "Binance, in BTC" : ctx.oiPct >= 0.9 ? "Binance, in BTC. Near the month's high: crowded" : ctx.oiPct <= 0.1 ? "Binance, in BTC. Near the month's low: flushed" : "Binance, in BTC"}
+            label="OI vs past 30 days"
+            value={ctx.oiPct === null ? "n/a" : ctx.oiPct >= 0.8 ? "High" : ctx.oiPct <= 0.2 ? "Low" : "Middling"}
+            sub={
+              ctx.oiPct === null ? "Binance, in BTC"
+              : `Above ${Math.round(ctx.oiPct * 100)}% of the past 30 days (Binance, in BTC)${
+                  ctx.oiPct >= 0.9 ? ". Near the month's high: crowded" : ctx.oiPct <= 0.1 ? ". Near the month's low: leverage flushed" : ""
+                }`
+            }
           />
         </div>
         <ul className="space-y-2.5">
@@ -137,7 +142,7 @@ export function Positioning({ d }: { d: DerivativesData | null }) {
           />
           {ctx.fundingPct !== null && (
             <div className="mt-1 text-[0.85rem]" style={{ color: C.ink2 }}>
-              Binance funding is at the <span className="mi-num font-semibold">{ordinal(ctx.fundingPct)}</span> percentile of the last 90 days.
+              Binance funding is higher than on <span className="mi-num font-semibold">{Math.round(ctx.fundingPct * 100)}%</span> of the last 90 days.
             </div>
           )}
         </div>

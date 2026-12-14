@@ -1,6 +1,6 @@
 import type { CrossData, DerivativesData, EtfData, LiquidationData, MacroData, OiPoint, PolymarketData, PriceData, RealizedLiqData, VolData } from "./types";
 import { localDay, pct, price, usd } from "./format";
-import { leverageContext, nearestExpiry, ordinal, realizedVol, sigmaMove, sma, touchProb } from "./quant";
+import { horizonIv, leverageContext, nearestExpiry, realizedVol, sigmaMove, sma, touchProb } from "./quant";
 
 /**
  * "Market pulse": turns the raw panels into one-line reads, each scored on a
@@ -17,9 +17,9 @@ export type Lean = "bull" | "bear" | "neutral";
 export type SignalKind = "Trend" | "Flow" | "Leverage" | "Options" | "Crowd" | "Odds" | "Macro";
 export type Horizon = "intraday" | "swing" | "macro";
 export const HORIZONS: { key: Horizon; label: string; span: string }[] = [
-  { key: "intraday", label: "Intraday", span: "hours to 2 days" },
-  { key: "swing", label: "Swing", span: "1 to 3 weeks" },
-  { key: "macro", label: "Macro", span: "1 to 3 months" },
+  { key: "intraday", label: "Intraday", span: "next 1 to 2 days" },
+  { key: "swing", label: "Swing", span: "next 1 to 3 weeks" },
+  { key: "macro", label: "Macro", span: "next 1 to 3 months" },
 ];
 export type Weights = Partial<Record<Horizon, number>>;
 
@@ -303,7 +303,7 @@ export function buildSignals({ d, l, e, p, m, v, px, lq = null, x = null, now = 
         : f > 0.01 ? `Longs paying above baseline (${ann.toFixed(1)}% APR). Mild crowding`
         : f < -0.003 ? `Shorts paying longs (${ann.toFixed(1)}% APR). Squeeze fuel`
         : `Near zero (${ann.toFixed(1)}% APR). Nobody paying to lean`
-      }${rank !== null ? `. ${ordinal(rank)} percentile of 90 days` : ""}${outlier}`,
+      }${rank !== null ? `. Higher than ${Math.round(rank * 100)}% of the last 90 days` : ""}${outlier}`,
       score,
       w: { intraday: 0.75, swing: 1 },
     });
@@ -550,10 +550,10 @@ export function buildSignals({ d, l, e, p, m, v, px, lq = null, x = null, now = 
       kind: "Macro",
       contrarian: false,
       value: [
-        dxy && `$ ${pct(dxy.pct, 1)}`,
+        dxy && `DXY ${pct(dxy.pct, 1)}`,
         y10 && `${real ? "real 10Y" : "10Y"} ${y10.change >= 0 ? "+" : "−"}${Math.abs(y10.change * 100).toFixed(0)}bp`,
       ].filter(Boolean).join(", "),
-      read: `Over 30 days: net liquidity ${liq ? pct(liq.pct, 1) : "n/a"}, stablecoins ${stb ? pct(stb.pct, 1) : "n/a"}. ${
+      read: `30-day changes: dollar index ${dxy ? pct(dxy.pct, 1) : "n/a"}, ${real ? "real 10Y yield" : "10Y yield"} ${y10 ? `${y10.change >= 0 ? "+" : "−"}${Math.abs(y10.change * 100).toFixed(0)}bp` : "n/a"}, Fed net liquidity ${liq ? pct(liq.pct, 1) : "n/a"}, stablecoin supply ${stb ? pct(stb.pct, 1) : "n/a"}. ${
         tight && !easy ? "Dollar or yields rising: tightening, a headwind"
         : easy && !tight ? "Liquidity expanding, dollar soft: a tailwind"
         : tight && easy ? "Mixed: liquidity up but the dollar or yields too"
@@ -598,20 +598,25 @@ export function composite(all: Signal[], h: Horizon) {
 }
 
 /** Non-directional context: how much BTC is expected to move, and is vol cheap or rich. */
-export function volRegime(v: VolData | null, px: PriceData | null, spot: number | null) {
+export function volRegime(v: VolData | null, px: PriceData | null, spot: number | null, now = Date.now()) {
   const dvol = v?.dvol ?? null;
   const rv7 = px ? realizedVol(px.daily.slice(0, -1), 7) : null; // completed days only
   const rv30 = px ? realizedVol(px.daily.slice(0, -1), 30) : null;
   const near = nearestExpiry(v, 7, (x) => x.atmIv);
   const far = nearestExpiry(v, 90, (x) => x.atmIv);
+  // Each horizon priced off the options expiring around it, not the 30-day DVOL.
+  const iv1 = horizonIv(v, 1, now);
+  const iv7 = horizonIv(v, 7, now);
   return {
     dvol,
     dvolChg: dvol !== null && v?.dvol24hAgo != null ? dvol - v.dvol24hAgo : null,
     rv7,
     rv30,
     premium: dvol !== null && rv30 !== null ? dvol - rv30 : null, // IV − RV, vol points
-    day: spot && dvol ? sigmaMove(spot, dvol, 1) : null,
-    week: spot && dvol ? sigmaMove(spot, dvol, 7) : null,
+    day: spot && iv1 ? sigmaMove(spot, iv1.iv, 1) : null,
+    week: spot && iv7 ? sigmaMove(spot, iv7.iv, 7) : null,
+    iv1,
+    iv7,
     // Short-dated IV above long-dated = the market expects an event soon.
     inverted: near?.atmIv != null && far?.atmIv != null && near !== far ? near.atmIv > far.atmIv + 1 : null,
   };

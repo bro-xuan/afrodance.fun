@@ -1,5 +1,6 @@
 import { C, price } from "../lib/format";
 import { composite, HORIZONS, NO_EDGE, type Horizon, type Signal, type volRegime } from "../lib/signals";
+import type { Level } from "../lib/quant";
 import { LeanChip, Skeleton } from "./ui";
 
 type Regime = ReturnType<typeof volRegime>;
@@ -25,64 +26,46 @@ function Meter({ score, h = 6, color }: { score: number; h?: number; color?: str
   );
 }
 
-export function Pulse({ signals, regime, spot }: { signals: Signal[]; regime: Regime; spot: number | null }) {
+export function Pulse({ signals, regime, spot, levels }: { signals: Signal[]; regime: Regime; spot: number | null; levels: Level[] }) {
   const rows = HORIZONS.map((h) => ({ ...h, c: composite(signals, h.key) }));
   if (!signals.length || rows.every((r) => !r.c)) return <Skeleton h="16rem" />;
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-12">
-        {/* Net bias, one per horizon */}
-        <div className="flex flex-col rounded-xl border bg-white px-5 py-3 lg:col-span-5" style={{ borderColor: C.line }}>
-          <div className="flex items-center justify-between py-2">
-            <span className="mi-label">Net bias, by horizon</span>
-            <span className="text-[0.8rem]" style={{ color: C.muted }}>−100 to +100</span>
-          </div>
-          {rows.map((r) => r.c && <HorizonRow key={r.key} label={r.label} span={r.span} c={r.c} />)}
+    <div className="grid gap-4 lg:grid-cols-12">
+      {/* Net bias, one per horizon */}
+      <div className="flex flex-col rounded-xl border bg-white px-5 py-3 lg:col-span-7" style={{ borderColor: C.line }}>
+        <div className="flex items-baseline justify-between gap-3 py-2">
+          <span className="mi-label">Which way the signals lean</span>
+          <span className="text-[0.8rem]" style={{ color: C.muted }}>−100 very bearish, +100 very bullish</span>
         </div>
-
-        {/* Expected move + vol regime */}
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border sm:grid-cols-3 lg:col-span-7 lg:grid-cols-2" style={{ borderColor: C.line, background: C.line }}>
-          <Cell
-            label="Expected move today"
-            value={regime.day !== null ? `±${price(regime.day)}` : "n/a"}
-            sub={regime.day !== null && spot ? `1σ, ±${((regime.day / spot) * 100).toFixed(1)}%: ${price(spot - regime.day)} to ${price(spot + regime.day)}` : "needs DVOL"}
-          />
-          <Cell
-            label="Expected move, 7 days"
-            value={regime.week !== null ? `±${price(regime.week)}` : "n/a"}
-            sub={regime.week !== null && spot ? `±${((regime.week / spot) * 100).toFixed(1)}%. About 2 in 3 weeks stay inside` : undefined}
-          />
-          <Cell
-            label="Implied vol, DVOL"
-            value={regime.dvol !== null ? regime.dvol.toFixed(1) : "n/a"}
-            sub={regime.dvolChg !== null ? `${regime.dvolChg >= 0 ? "+" : "−"}${Math.abs(regime.dvolChg).toFixed(1)} pts vs 24h ago` : undefined}
-          />
-          <Cell
-            label="Realized vol, 7d / 30d"
-            value={regime.rv7 !== null && regime.rv30 !== null ? `${regime.rv7.toFixed(0)} / ${regime.rv30.toFixed(0)}` : "n/a"}
-            sub="annualised, daily closes"
-          />
-          <Cell
-            label="Vol risk premium"
-            value={regime.premium !== null ? `${regime.premium >= 0 ? "+" : "−"}${Math.abs(regime.premium).toFixed(1)} pts` : "n/a"}
-            sub={
-              regime.premium === null ? undefined
-              : regime.premium > 8 ? "Options rich vs realized: sellers well paid"
-              : regime.premium < -3 ? "Options cheap vs realized: long vol is cheap"
-              : regime.premium < 3 ? "IV close to realized: options fairly priced"
-              : "IV over RV by a normal margin"
-            }
-          />
-          <Cell
-            label="Term structure"
-            value={regime.inverted === null ? "n/a" : regime.inverted ? "Inverted" : "Upward"}
-            sub={regime.inverted === null ? undefined : regime.inverted ? "Front IV over 3 month: an event is priced" : "Front IV under 3 month: calm"}
-          />
-        </div>
+        {rows.map((r) => r.c && <HorizonRow key={r.key} label={r.label} span={r.span} c={r.c} />)}
       </div>
 
-      <div className="grid gap-px overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" style={{ borderColor: C.line, background: C.line }}>
+      <div className="flex flex-col gap-4 lg:col-span-5">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border" style={{ borderColor: C.line, background: C.line }}>
+          <Cell
+            label="Likely close, 24h from now"
+            value={regime.day !== null && spot ? `${price(spot - regime.day)} – ${price(spot + regime.day)}` : "n/a"}
+            sub={regime.day !== null && spot ? `±${price(regime.day)} (±${((regime.day / spot) * 100).toFixed(1)}%). Options price about 2 in 3 odds BTC closes inside this 24h from now. ${regime.iv1 ? `From ${regime.iv1.iv.toFixed(1)}% IV (${regime.iv1.src})` : ""}` : "needs DVOL"}
+          />
+          <Cell
+            label="Likely close, 7 days from now"
+            value={regime.week !== null && spot ? `${price(spot - regime.week)} – ${price(spot + regime.week)}` : "n/a"}
+            sub={regime.week !== null && spot ? `±${price(regime.week)} (±${((regime.week / spot) * 100).toFixed(1)}%). Same 2 in 3 odds, a week out. ${regime.iv7 ? `From ${regime.iv7.iv.toFixed(1)}% IV (${regime.iv7.src})` : ""}` : undefined}
+          />
+        </div>
+        <NearLevels levels={levels} spot={spot} />
+      </div>
+    </div>
+  );
+}
+
+/** Every read that feeds the scores, one tile each. */
+export function SignalGrid({ signals }: { signals: Signal[] }) {
+  if (!signals.length) return <Skeleton h="20rem" />;
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-px overflow-hidden rounded-xl border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" style={{ borderColor: C.line, background: C.line }}>
         {signals.map((s) => (
           <div key={s.key} className="flex flex-col gap-2 bg-white p-4">
             <div className="flex items-start justify-between gap-2">
@@ -106,12 +89,48 @@ export function Pulse({ signals, regime, spot }: { signals: Signal[]; regime: Re
           </div>
         ))}
       </div>
-      <p className="text-[0.8rem] leading-relaxed" style={{ color: C.muted }}>
-        Each read is scored −100 to +100 against its normal band, so readings inside that band score zero instead of casting a
-        vote. Contrarian reads (funding, crowd positioning, sentiment, basis) count against the crowd. Each read counts toward
-        the horizons it actually informs, with the weight shown under it: taker flow and OI drive intraday, ETF flows and
-        funding drive swing, trend and liquidity drive macro. Expected moves are 1σ from DVOL (Deribit 30-day implied vol).
+      <p className="text-[0.85rem] leading-relaxed" style={{ color: C.muted }}>
+        Each signal is scored −100 to +100 against its normal range, so a reading inside that range scores zero instead of casting
+        a vote. Contrarian signals (funding, crowd positioning, sentiment, basis) count against the crowd. The tags under each
+        tile show which horizons it counts toward and how heavily: ×1.5 counts three times as much as ×0.5. Taker flow and OI
+        drive intraday, ETF flows and funding drive swing, trend and liquidity drive macro.
       </p>
+    </div>
+  );
+}
+
+/** The three nearest levels each side of spot, the ones that matter today. */
+function NearLevels({ levels, spot }: { levels: Level[]; spot: number | null }) {
+  if (!spot || !levels.length) return null;
+  const above = levels.filter((l) => l.price > spot).sort((a, b) => a.price - b.price).slice(0, 3).reverse();
+  const below = levels.filter((l) => l.price <= spot).sort((a, b) => b.price - a.price).slice(0, 3);
+  const row = (l: Level) => {
+    const d = (l.price / spot - 1) * 100;
+    return (
+      <li key={l.key} title={l.note} className="grid grid-cols-[1fr_auto_4rem] items-center gap-3 border-t py-1.5" style={{ borderColor: C.grid }}>
+        <span className="truncate">{l.label}</span>
+        <span className="mi-num text-right">{price(l.price)}</span>
+        <span className="mi-num text-right text-[0.85rem]" style={{ color: d >= 0 ? C.longInk : C.shortInk }}>
+          {d >= 0 ? "+" : "−"}{Math.abs(d).toFixed(1)}%
+        </span>
+      </li>
+    );
+  };
+  return (
+    <div className="flex-1 rounded-xl border bg-white px-5 py-4" style={{ borderColor: C.line }}>
+      <div className="mb-1 flex items-baseline justify-between gap-3">
+        <span className="mi-label">Nearest levels</span>
+        <span className="text-[0.8rem]" style={{ color: C.muted }}>full list on Chart & levels</span>
+      </div>
+      <ul className="text-[0.95rem]">
+        {above.map(row)}
+        <li className="mi-num grid grid-cols-[1fr_auto_4rem] gap-3 border-t py-1.5 font-semibold" style={{ borderColor: C.ink, background: "#f7f7f4" }}>
+          <span>Spot</span>
+          <span className="text-right">{price(spot)}</span>
+          <span />
+        </li>
+        {below.map(row)}
+      </ul>
     </div>
   );
 }
@@ -137,7 +156,7 @@ function HorizonRow({ label, span, c }: { label: string; span: string; c: Comp }
           <span className="text-[1rem] font-semibold">{label}</span>
           <span className="text-[0.8rem]" style={{ color: C.muted }}>{span}</span>
         </div>
-        <span className="text-[0.8rem]" style={{ color: C.muted }}>{c.count} reads</span>
+        <span className="text-[0.8rem]" style={{ color: C.muted }}>{c.count} signals</span>
       </div>
       <div className="flex items-baseline gap-3">
         <span className="mi-num w-[3.6rem] shrink-0 text-[2rem] font-semibold leading-none tracking-[-0.04em]" style={{ color }}>

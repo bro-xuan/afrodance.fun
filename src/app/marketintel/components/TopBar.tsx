@@ -6,24 +6,21 @@ import { C, pct, price, tzLabel, usd } from "../lib/format";
 import { useLivePrice, useMounted, useNow } from "../lib/hooks";
 import type { DerivativesData } from "../lib/types";
 
-const NAV = [
-  ["Pulse", "#market-pulse"],
-  ["Check a trade", "#check-a-trade"],
-  ["Price & levels", "#price-levels"],
-  ["Positioning", "#positioning"],
-  ["Liquidations", "#liquidations"],
-  ["Volatility", "#volatility-term-structure"],
-  ["ETF flows", "#etf-flows"],
-  ["Prediction markets", "#prediction-markets"],
-  ["Calendar", "#catalyst-calendar"],
-  ["Macro", "#macro-sentiment"],
+export const TABS = [
+  { key: "overview", label: "Overview" },
+  { key: "trade", label: "Check a trade" },
+  { key: "chart", label: "Chart & levels" },
+  { key: "leverage", label: "Leverage" },
+  { key: "flows", label: "Flows & macro" },
+  { key: "events", label: "Events & odds" },
 ] as const;
+export type Tab = (typeof TABS)[number]["key"];
 
 function clock(now: number, tz?: string) {
   return new Date(now).toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
-export function TopBar({ d }: { d: DerivativesData | null }) {
+export function TopBar({ d, tab, onTab }: { d: DerivativesData | null; tab: Tab; onTab: (t: Tab) => void }) {
   const live = useLivePrice();
   const now = useNow(1000);
   // Clocks use the viewer's zone, which the server can't know; render after mount.
@@ -76,12 +73,23 @@ export function TopBar({ d }: { d: DerivativesData | null }) {
           <span className="hidden md:inline">{live.src ? `live from ${live.src}` : "connecting…"}</span>
         </div>
       </div>
-      <nav className="mx-auto flex w-[min(96%,110rem)] gap-5 overflow-x-auto pb-2 text-[0.85rem] font-medium" style={{ color: C.ink2 }}>
-        {NAV.map(([label, href]) => (
-          <a key={href} href={href} className="whitespace-nowrap underline-offset-4 hover:underline">
-            {label}
-          </a>
-        ))}
+      <nav role="tablist" className="mx-auto flex w-[min(96%,110rem)] gap-1 overflow-x-auto text-[0.95rem] font-medium">
+        {TABS.map((t) => {
+          const on = t.key === tab;
+          return (
+            <button
+              key={t.key}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => onTab(t.key)}
+              className="whitespace-nowrap border-b-2 px-3 pb-2.5 pt-1 transition-colors"
+              style={{ borderColor: on ? C.accent : "transparent", color: on ? C.ink : C.muted }}
+            >
+              {t.label}
+            </button>
+          );
+        })}
       </nav>
     </header>
   );

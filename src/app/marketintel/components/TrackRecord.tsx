@@ -18,7 +18,7 @@ export function TrackRecord({ hist, now }: { hist: PulseHistory | null; now: num
   const down = hist.sources.find((s) => s.source === "redis" && !s.ok);
   return (
     <Panel
-      title="Track record"
+      title="Hit rate by horizon"
       aside={hist.since ? `${hist.samples.toLocaleString("en-US")} hourly snapshots since ${new Date(hist.since).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}` : undefined}
       sources={down?.error === "not configured" ? undefined : hist.sources}
       footnote={

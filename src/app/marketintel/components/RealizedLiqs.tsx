@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import { C, ago, localTime, price, usd } from "../lib/format";
-import { useLiveLiquidations, useWidth } from "../lib/hooks";
+import { useWidth, type useLiveLiquidations } from "../lib/hooks";
 import type { RealizedLiqData } from "../lib/types";
 import { Tip } from "./charts";
 import { Empty, Panel, Skeleton, Stat } from "./ui";
 
+type LiveLiqs = ReturnType<typeof useLiveLiquidations>;
+
 /** Liquidations that actually filled: OKX history scaled to all venues, plus a live tape. */
-export function RealizedLiqs({ lq, scale, now }: { lq: RealizedLiqData | null; scale: number | null; now: number }) {
-  const live = useLiveLiquidations();
+export function RealizedLiqs({ lq, scale, live, now }: { lq: RealizedLiqData | null; scale: number | null; live: LiveLiqs; now: number }) {
   if (!lq) return <Skeleton h="22rem" />;
   const k = scale ?? 1;
   const est = scale !== null;
@@ -69,12 +70,12 @@ export function RealizedLiqs({ lq, scale, now }: { lq: RealizedLiqData | null; s
       <Panel
         className="lg:col-span-5"
         title="Live tape"
-        aside={live.venues.length ? `${live.venues.join(" + ")}, since ${ago(live.since, now)}` : "connecting…"}
-        footnote="Streamed straight from Bybit (every fill) and Binance (largest fill per second only) into this page. Totals count from when you opened it."
+        aside={live.venues.length ? `${live.venues.join(" + ")}, counting for ${ago(live.since, now).replace(/ ago$/, "")}` : "connecting…"}
+        footnote="Each forced order as it happens, streamed from Bybit (every fill) and Binance (only the largest fill each second, so Binance is undercounted). The totals start at zero when you open the page, so they stay small in quiet markets: for the bigger picture use the hourly history on the left."
       >
         <div className="mb-3 flex gap-8">
-          <Stat label="Longs liquidated" value={usd(live.long, 2)} valueColor={C.longInk} />
-          <Stat label="Shorts liquidated" value={usd(live.short, 2)} valueColor={C.shortInk} />
+          <Stat label="Longs, since you opened" value={usd(live.long, 2)} valueColor={C.longInk} />
+          <Stat label="Shorts, since you opened" value={usd(live.short, 2)} valueColor={C.shortInk} />
         </div>
         {live.events.length ? (
           <ul className="max-h-[16rem] space-y-1 overflow-y-auto text-[0.85rem]">
@@ -88,7 +89,7 @@ export function RealizedLiqs({ lq, scale, now }: { lq: RealizedLiqData | null; s
             ))}
           </ul>
         ) : (
-          <Empty>No liquidations since you opened the page.</Empty>
+          <Empty>Nothing liquidated yet since you opened the page. Fills show here the moment they happen.</Empty>
         )}
       </Panel>
     </div>
