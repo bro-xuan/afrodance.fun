@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T16:08:48.094Z",
-  "btcPrice": 42803,
+  "generatedAt": "2026-12-16T17:38:33.456Z",
+  "btcPrice": 42885,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -165,9 +165,9 @@
       "phase": "Bottom",
       "score": 2,
       "change30d": -25,
-      "rawValue": 0.6175,
+      "rawValue": 0.6187,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T16:08:48.088Z",
+      "fetchedAt": "2026-12-16T17:38:33.449Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 0,
       "change30d": -5,
-      "rawValue": 0.6234,
+      "rawValue": 0.6246,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T16:08:48.090Z",
+      "fetchedAt": "2026-12-16T17:38:33.451Z",
       "available": true,
       "side": "both"
     },
@@ -193,7 +193,7 @@
       "change30d": -6,
       "rawValue": 1.1455,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T16:08:48.093Z",
+      "fetchedAt": "2026-12-16T17:38:33.455Z",
       "available": true,
       "side": "bottom"
     },
@@ -206,7 +206,7 @@
       "change30d": 0,
       "rawValue": 0.5029,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T16:08:48.094Z",
+      "fetchedAt": "2026-12-16T17:38:33.456Z",
       "available": true,
       "side": "top"
     }
