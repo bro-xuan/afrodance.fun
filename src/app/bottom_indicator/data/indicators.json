@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T02:41:06.785Z",
-  "btcPrice": 44837,
+  "generatedAt": "2026-12-16T16:08:48.094Z",
+  "btcPrice": 42803,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -163,11 +163,11 @@
       "name": "Mayer Multiple",
       "blurb": "Price vs its 200-day average. Readings near 0.5 marked deep bottoms; above ~2.4 marked overheated tops.",
       "phase": "Bottom",
-      "score": 3,
-      "change30d": -24,
-      "rawValue": 0.6467,
+      "score": 2,
+      "change30d": -25,
+      "rawValue": 0.6175,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T02:41:06.781Z",
+      "fetchedAt": "2026-12-16T16:08:48.088Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 0,
       "change30d": -5,
-      "rawValue": 0.6531,
+      "rawValue": 0.6234,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T02:41:06.782Z",
+      "fetchedAt": "2026-12-16T16:08:48.090Z",
       "available": true,
       "side": "both"
     },
@@ -191,9 +191,9 @@
       "phase": "Bearish",
       "score": 23,
       "change30d": -6,
-      "rawValue": 1.1459,
+      "rawValue": 1.1455,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T02:41:06.784Z",
+      "fetchedAt": "2026-12-16T16:08:48.093Z",
       "available": true,
       "side": "bottom"
     },
@@ -204,9 +204,9 @@
       "phase": "Bearish",
       "score": 32,
       "change30d": 0,
-      "rawValue": 0.503,
+      "rawValue": 0.5029,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T02:41:06.785Z",
+      "fetchedAt": "2026-12-16T16:08:48.094Z",
       "available": true,
       "side": "top"
     }
