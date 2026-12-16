@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T01:23:54.785Z",
-  "btcPrice": 44618,
+  "generatedAt": "2026-12-16T02:41:06.785Z",
+  "btcPrice": 44837,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -9,9 +9,9 @@
       "phase": "Bottom",
       "score": 2,
       "change30d": -31,
-      "rawValue": -0.1283,
-      "asOfDate": "2026-12-08",
-      "fetchedAt": "2026-12-15T02:54:18.976Z",
+      "rawValue": -0.031,
+      "asOfDate": "2026-12-09",
+      "fetchedAt": "2026-12-16T02:41:06.380Z",
       "available": true,
       "side": "both"
     },
@@ -128,7 +128,7 @@
       "change30d": -35,
       "rawValue": 0.9955,
       "asOfDate": "2026-12-14",
-      "fetchedAt": "2026-12-15T02:54:18.312Z",
+      "fetchedAt": "2026-12-16T02:41:05.687Z",
       "available": true,
       "side": "bottom"
     },
@@ -163,11 +163,11 @@
       "name": "Mayer Multiple",
       "blurb": "Price vs its 200-day average. Readings near 0.5 marked deep bottoms; above ~2.4 marked overheated tops.",
       "phase": "Bottom",
-      "score": 2,
-      "change30d": -25,
-      "rawValue": 0.6436,
+      "score": 3,
+      "change30d": -24,
+      "rawValue": 0.6467,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T01:23:54.781Z",
+      "fetchedAt": "2026-12-16T02:41:06.781Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 0,
       "change30d": -5,
-      "rawValue": 0.6499,
+      "rawValue": 0.6531,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T01:23:54.782Z",
+      "fetchedAt": "2026-12-16T02:41:06.782Z",
       "available": true,
       "side": "both"
     },
@@ -191,9 +191,9 @@
       "phase": "Bearish",
       "score": 23,
       "change30d": -6,
-      "rawValue": 1.1458,
+      "rawValue": 1.1459,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T01:23:54.784Z",
+      "fetchedAt": "2026-12-16T02:41:06.784Z",
       "available": true,
       "side": "bottom"
     },
@@ -206,7 +206,7 @@
       "change30d": 0,
       "rawValue": 0.503,
       "asOfDate": "2026-12-16",
-      "fetchedAt": "2026-12-16T01:23:54.785Z",
+      "fetchedAt": "2026-12-16T02:41:06.785Z",
       "available": true,
       "side": "top"
     }
