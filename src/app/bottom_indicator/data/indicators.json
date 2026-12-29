@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T13:45:26.820Z",
-  "btcPrice": 48145,
+  "generatedAt": "2026-12-29T15:29:20.822Z",
+  "btcPrice": 48161,
   "rows": [
     {
       "slug": "mvrv-zscore",
@@ -8,10 +8,10 @@
       "blurb": "Market cap vs realized cap in standard deviations. Deep lows marked historic bottoms; extremes above ~7 marked every major top.",
       "phase": "Bottom",
       "score": 2,
-      "change30d": -4,
-      "rawValue": -0.1507,
-      "asOfDate": "2026-12-21",
-      "fetchedAt": "2026-12-28T17:19:35.135Z",
+      "change30d": -5,
+      "rawValue": -0.0527,
+      "asOfDate": "2026-12-22",
+      "fetchedAt": "2026-12-29T15:29:20.414Z",
       "available": true,
       "side": "both"
     },
@@ -124,11 +124,11 @@
       "name": "Hash Ribbons",
       "blurb": "30-day vs 60-day hashrate momentum. Dips below 1 mark miner-capitulation bottoms; says nothing about tops.",
       "phase": "Bottom",
-      "score": 2,
-      "change30d": -13,
-      "rawValue": 0.966,
-      "asOfDate": "2026-12-27",
-      "fetchedAt": "2026-12-28T17:19:34.385Z",
+      "score": 3,
+      "change30d": -11,
+      "rawValue": 0.9696,
+      "asOfDate": "2026-12-28",
+      "fetchedAt": "2026-12-29T15:29:19.720Z",
       "available": true,
       "side": "bottom"
     },
@@ -165,9 +165,9 @@
       "phase": "Bottom",
       "score": 7,
       "change30d": -13,
-      "rawValue": 0.7057,
+      "rawValue": 0.7059,
       "asOfDate": "2026-12-29",
-      "fetchedAt": "2026-12-29T13:45:26.814Z",
+      "fetchedAt": "2026-12-29T15:29:20.818Z",
       "available": true,
       "side": "both"
     },
@@ -178,9 +178,9 @@
       "phase": "Bottom",
       "score": 2,
       "change30d": -1,
-      "rawValue": 0.699,
+      "rawValue": 0.6992,
       "asOfDate": "2026-12-29",
-      "fetchedAt": "2026-12-29T13:45:26.816Z",
+      "fetchedAt": "2026-12-29T15:29:20.819Z",
       "available": true,
       "side": "both"
     },
@@ -193,7 +193,7 @@
       "change30d": -9,
       "rawValue": 1.1154,
       "asOfDate": "2026-12-29",
-      "fetchedAt": "2026-12-29T13:45:26.817Z",
+      "fetchedAt": "2026-12-29T15:29:20.822Z",
       "available": true,
       "side": "bottom"
     },
@@ -206,7 +206,7 @@
       "change30d": -4,
       "rawValue": 0.4888,
       "asOfDate": "2026-12-29",
-      "fetchedAt": "2026-12-29T13:45:26.820Z",
+      "fetchedAt": "2026-12-29T15:29:20.822Z",
       "available": true,
       "side": "top"
     }
